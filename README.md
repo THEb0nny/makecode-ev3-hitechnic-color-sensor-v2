@@ -2,9 +2,9 @@
 
 ## Use this extension
 
-This repository can be added as an **extension** in MakeCode.
+This repository can be added as an **extension** in MakeCode (BrickCode).
 
-* open [https://makecode.mindstorms.com/beta](https://makecode.mindstorms.com/beta)
+* open [https://brickcode.org]([https://makecode.mindstorms.com/beta](https://brickcode.org))
 * click on **New Project**
 * click on **Extensions** under the gearwheel menu
 * search for **https://github.com/theb0nny/makecode-ev3-ht-color-sensor-v2** and import
