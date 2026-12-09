@@ -173,37 +173,37 @@ namespace sensors {
         /**
          * Get software mode of HiTechnic Color Sensor v2.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/mode
-        //% block="**ht color sensor** $this|get mode"
         //% blockId=HTCS2GetMode
-        //% parts="htcolorsensor2"
-        //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
-        //% weight=99
-        //% subcategory="HiTechnic"
+        //% block="**ht color sensor** $this|get mode"
+        //% parts=htcolorsensor2
         //% blockHidden=true
+        //% blockNamespace=sensors
+        //% weight=99
+        //% subcategory=HiTechnic
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/mode
         getMode() {
             return <HTColorSensor2SoftMode>this.mode;
         }
 
         /**
          * Set the HiTechnic Color Sensor v2 to the selected mains frequency. The sensor is configured by default for locations with 60Hz electrical supplies.
-         * @param freq the HiTechnic Color Sensor v2 frequency
+         * @param freq the HiTechnic Color Sensor v2 frequency, eg: HTColorSensor2FreqMode.Freq60
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/frequency
-        //% block="**ht color sensor** $this|set $freq|(Hz) frequency"
         //% blockId=HTCS2SetHz
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|set $freq|(Hz) frequency"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=98
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/frequency
         setHz(freq: HTColorSensor2FreqMode) {
             // https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/HTColorV2.bpm
             this.transaction(1, [sendRegister, freq], 0);
@@ -213,18 +213,18 @@ namespace sensors {
         /**
          * Get array with color, red, green, blue, and white values from HiTechnic Color Sensor v2 in standard active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-all
-        //% block="**ht color sensor** $this|all values at active"
         //% blockId=HTCS2GetActiveAll
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|all values at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=89
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-all
         getActiveAll(): number[] {
             this.setMode(HTColorSensor2SoftMode.ActiveAll);
             this.poke();
@@ -234,18 +234,18 @@ namespace sensors {
         /**
          * Get color code from HiTechnic Color Sensor v2 in standard active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-color
-        //% block="**ht color sensor** $this|color at active"
         //% blockId=HTCS2GetActiveColor
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|color at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=88
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-color
         getActiveColor(): number {
             this.setMode(HTColorSensor2SoftMode.ActiveColor);
             this.poke();
@@ -255,18 +255,18 @@ namespace sensors {
         /**
          * Get array with RGBW values from HiTechnic Color Sensor v2 in standard active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw
-        //% block="**ht color sensor** $this|RGBW at active"
         //% blockId=HTCS2GetActiveRGBW
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|RGBW at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=87
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw
         getActiveRGBW(): number[] {
             this.setMode(HTColorSensor2SoftMode.ActiveRgbw);
             this.poke();
@@ -277,18 +277,18 @@ namespace sensors {
          * Get 6-bit color index number (0-63) from HiTechnic Color Sensor v2.
          * Bits 5-4: Red, Bits 3-2: Green, Bits 1-0: Blue.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/color-index
-        //% block="**ht color sensor** $this|color index"
         //% blockId=HTCS2GetColorIndex
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|color index"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=86
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/color-index
         getColorIndex(): number {
             // https://share.google/aimode/BgJq5fdf9TAafeNWg
             this.setMode(HTColorSensor2SoftMode.ActiveColorIdxNum);
@@ -299,18 +299,18 @@ namespace sensors {
         /**
          * Get array with normalized RGB values from HiTechnic Color Sensor v2 in standard active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb
-        //% block="**ht color sensor** $this|norm RGB at active"
         //% blockId=HTCS2GetActiveNormRGB
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|norm RGB at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=85
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb
         getActiveNormRGB(): number[] {
             this.setMode(HTColorSensor2SoftMode.ActiveNormRgb);
             this.poke();
@@ -320,17 +320,17 @@ namespace sensors {
         /**
          * Get array with HSVL values from HiTechnic Color Sensor v2 when the backlight is on.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-hsvl
-        //% block="**ht color sensor** $this|HSVL at active"
         //% blockId=HTCS2GetActiveHSVL
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|HSVL at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=84
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-hsvl
         getActiveHSVL(): number[] {
             // https://github.com/botbench/robotcdriversuite/blob/master/include/common-light.h
             // https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/HTColorV2.bpm
@@ -343,18 +343,18 @@ namespace sensors {
         /**
          * Get RGBW + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw-hsvl
-        //% block="**ht color sensor** $this|RGBW + HSVL at active"
         //% blockId=HTCS2GetActiveRGBWHSVL
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|RGBW + HSVL at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=83
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw-hsvl
         getActiveRGBWHSVL(): number[][] {
             this.setMode(HTColorSensor2SoftMode.ActiveRgbw);
             this.poke();
@@ -366,18 +366,18 @@ namespace sensors {
         /**
          * Get normalized RGB + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb-hsvl
-        //% block="**ht color sensor** $this|norm RGB + HSVL at active"
         //% blockId=HTCS2GetActiveNormRGBHSVL
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|norm RGB + HSVL at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=82
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb-hsvl
         getActiveNormRGBHSVL(): number[][] {
             this.setMode(HTColorSensor2SoftMode.ActiveNormRgb);
             this.poke();
@@ -389,18 +389,18 @@ namespace sensors {
         /**
          * Get array with raw RGBW values from HiTechnic Color Sensor v2 when the backlight is off.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/passive-raw-rgbw
-        //% block="**ht color sensor** $this|raw RGBW at passive"
         //% blockId=HTCS2GetPassiveRawRGBW
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|raw RGBW at passive"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=79
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/passive-raw-rgbw
         getPassiveRawRGBW(): number[] {
             this.setMode(HTColorSensor2SoftMode.PassiveRawRgbw);
             this.poke();
@@ -410,17 +410,17 @@ namespace sensors {
         /**
          * Get array with raw RGBW values from HiTechnic Color Sensor v2 when the backlight is on.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw
-        //% block="**ht color sensor** $this|raw RGBW at active"
         //% blockId=HTCS2GetActiveRawRGBW
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|raw RGBW at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=69
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw
         getActiveRawRGBW(): number[] {
             this.setMode(HTColorSensor2SoftMode.ActiveRawRgbw);
             this.poke();
@@ -430,18 +430,18 @@ namespace sensors {
         /**
          * Get raw RGBW + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
-        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw-hsvl
-        //% block="**ht color sensor** $this|raw RGBW + HSVL at active"
         //% blockId=HTCS2GetActiveRawRGBWHSVL
-        //% parts="htcolorsensor2"
+        //% block="**ht color sensor** $this|raw RGBW + HSVL at active"
+        //% parts=htcolorsensor2
         //% blockNamespace=sensors
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns="4"
-        //% this.fieldOptions.width="300"
         //% weight=68
         //% blockGap=12
-        //% subcategory="HiTechnic"
+        //% subcategory=HiTechnic
         //% group="Color Sensor V2"
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw-hsvl
         getActiveRawRGBWHSVL(): number[][] {
             this.setMode(HTColorSensor2SoftMode.ActiveRawRgbw);
             this.poke();
