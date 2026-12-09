@@ -6,11 +6,11 @@ Get values from the sensor: r, g, b, white when the backlight is off.
 sensors.htColor1.getPassiveRawRGBW()
 ```
 
-The return value is an array with the values red, green, blue, white when the backlight is off. The color components red, green, blue give values.
+The return value is an array with the raw values red, green, blue, and white when the backlight is off (16-bit unsigned integers).
 
 ## Returns
 
-* a [array](/types/array) returns us the value when the backlight is off, where by index `0` - red, index `1` - green, index `2` - blue, index `3` - white.
+* an [array](/types/array) returning the values when the backlight is off: index `0` - red, index `1` - green, index `2` - blue, index `3` - white.
 
 ## Example
 
@@ -29,6 +29,6 @@ forever(function () {
 
 ## See also
 
-[all](/docs/reference/sensors/ht-color-sensor-v2/active-all),
-[rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-color),
+[active all](/docs/reference/sensors/ht-color-sensor-v2/active-all),
+[active rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-rgbw),
 [active raw rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-raw-rgbw)

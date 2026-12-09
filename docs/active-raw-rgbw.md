@@ -6,11 +6,11 @@ Get raw values from the sensor: r, g, b, white.
 sensors.htColor1.getActiveRawRGBW()
 ```
 
-The return raw value is an array with the values red, green, blue, white. The color components red, green, blue give values from.
+The return value is an array with the raw values red, green, blue, and white when the backlight is on (16-bit unsigned integers).
 
 ## Returns
 
-* a [array](/types/array) returns us the red raw value at index `0`, index `1` - green, index `2` - blue, index `3` - white.
+* an [array](/types/array) returning the red raw value at index `0`, index `1` - green, index `2` - blue, index `3` - white.
 
 ## Example
 
@@ -27,8 +27,8 @@ forever(function () {
 })
 ```
 
-## See slso
+## See also
 
 [active all](/docs/reference/sensors/ht-color-sensor-v2/active-all),
-[active rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-color),
+[active rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-rgbw),
 [passive raw rgbw](/docs/reference/sensors/ht-color-sensor-v2/passive-raw-rgbw)

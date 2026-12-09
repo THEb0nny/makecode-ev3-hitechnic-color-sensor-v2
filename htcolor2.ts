@@ -375,6 +375,7 @@ namespace sensors {
         /**
          * Get normalized RGB + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb-hsvl
         //% block="**ht color sensor** $this|norm RGB + HSVL at active"
         //% block.loc.ru="**ht датчик цвета** $this|нормализованный RGB + HSVL с подсветкой"
         //% blockId=HTCS2GetActiveNormRGBHSVL
@@ -441,6 +442,7 @@ namespace sensors {
         /**
          * Get raw RGBW + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
+        //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw-hsvl
         //% block="**ht color sensor** $this|raw RGBW + HSVL at active"
         //% block.loc.ru="**ht датчик цвета** $this|сырые RGBW + HSVL с подсветкой"
         //% blockId=HTCS2GetActiveRawRGBWHSVL

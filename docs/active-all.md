@@ -6,11 +6,11 @@ Get all values from the sensor: color, r, g, b, white, color index number, norma
 sensors.htColor1.getActiveAll()
 ```
 
-The return value is an array with the values color, red, green, blue, white. Color is the color number from the color table, which was determined by the manufacturer. The color value can be from 0 to 17 inclusive, where 0 is black and 17 is white. The color components red, green, blue give values from 0 to 255. White gives a white reflectance value also from 0 to 255. After this comes the color index number. This is a single 00274 * 6 bit number color index. Bits 5 and 4 encode the red signal level, 00275 * bits 3 and 2 encode the green signal level and bits 1 and 0 encode 00276 * the blue signal levels. The next 3 normalized values ​​are red, green, blue.
+The return value is an array with the values color, red, green, blue, white, color index number, and normalized red, green, and blue. Color is the color number from the color table defined by the manufacturer. The color value can be from 0 to 17 inclusive, where 0 is black and 17 is white. The color components red, green, and blue give values from 0 to 255. White gives a white reflectance value also from 0 to 255. After this comes the color index number: a single 6-bit number where bits 5 and 4 encode the red signal level, bits 3 and 2 encode the green signal level, and bits 1 and 0 encode the blue signal level. The next 3 values are normalized red, green, and blue.
 
 ## Returns
 
-* a [array](/types/array) returns us the color value at index `0`, index `1` - red, index `2` - blue, index `3` - green, index `4` - white, index `5` - color index number, index `6` - normalized red value, index `7` - normalized green value, index `7` - normalized blue value.
+* an [array](/types/array) returning the color value at index `0`, index `1` - red, index `2` - green, index `3` - blue, index `4` - white, index `5` - color index number, index `6` - normalized red value, index `7` - normalized green value, index `8` - normalized blue value.
 
 ## Example
 
@@ -30,8 +30,9 @@ forever(function () {
 
 ## See also
 
-[active all](/docs/reference/sensors/ht-color-sensor-v2/active-all),
 [active color](/docs/reference/sensors/ht-color-sensor-v2/active-color),
 [active rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-rgbw),
+[color index](/docs/reference/sensors/ht-color-sensor-v2/color-index),
+[active norm rgb](/docs/reference/sensors/ht-color-sensor-v2/active-norm-rgb),
 [passive raw rgbw](/docs/reference/sensors/ht-color-sensor-v2/passive-raw-rgbw),
 [active raw rgbw](/docs/reference/sensors/ht-color-sensor-v2/active-raw-rgbw)

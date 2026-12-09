@@ -1,13 +1,13 @@
-## MakeCode for Mindstorms EV3 Extension
+## BrickCode (MakeCode) for Mindstorms EV3 Extension
 
 ## Use this extension
 
 This repository can be added as an **extension** in MakeCode (BrickCode).
 
-* open [https://brickcode.org]([https://makecode.mindstorms.com/beta](https://brickcode.org))
+* open [https://brickcode.org](https://brickcode.org)
 * click on **New Project**
 * click on **Extensions** under the gearwheel menu
-* search for **https://github.com/theb0nny/makecode-ev3-ht-color-sensor-v2** and import
+* search for **https://github.com/THEb0nny/makecode-ev3-hitechnic-color-sensor-v2** and import
 
 ## Blocks preview
 

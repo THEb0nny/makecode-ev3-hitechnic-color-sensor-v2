@@ -10,7 +10,7 @@ Returns the current mode number.
 
 ## Returns
 
-* a [number](/types/number) returns us the current operating mode of the sensor.
+* a [number](/types/number) representing the current software operating mode of the sensor (`0`–`6`).
 
 ## Example
 
@@ -23,5 +23,4 @@ brick.showValue("Mode", sensors.htColor1.getMode(), 1);
 
 ## See also
 
-[frequency](/docs/reference/sensors/ht-color-sensor-v2/frequency),
-[mode](/docs/reference/sensors/ht-color-sensor-v2/mode)
+[frequency](/docs/reference/sensors/ht-color-sensor-v2/frequency)
