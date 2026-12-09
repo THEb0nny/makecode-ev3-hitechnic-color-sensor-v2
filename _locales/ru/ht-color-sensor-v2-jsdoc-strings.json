@@ -1,0 +1,17 @@
+{
+  "sensors.HiTechnicColorSensor2": "Новый и полностью переработанный датчик цвета HiTechnic Color Sensor V2 использует один белый светодиод для освещения цели, анализирует цветовые компоненты света, отражённого от поверхности, и вычисляет возвращаемый код цвета.\nПРИМЕЧАНИЕ: Датчик Color Sensor V2 должен быть настроен на частоту электросети вашей страны. Подробности о настройке Color Sensor V2 можно найти на вкладке конфигурации на этой странице.",
+  "sensors.HiTechnicColorSensor2.getActiveAll": "Получить массив со значениями цвета, красного, зелёного, синего и белого от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveColor": "Получить код цвета от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveHSVL": "Получить массив со значениями HSVL от датчика цвета HiTechnic Color Sensor v2 при включённой подсветке.",
+  "sensors.HiTechnicColorSensor2.getActiveNormRGB": "Получить массив с нормализованными значениями RGB от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveNormRGBHSVL": "Получить нормализованные значения RGB + HSVL от датчика цвета HiTechnic Color Sensor v2 в активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveRGBW": "Получить массив со значениями RGBW от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveRGBWHSVL": "Получить значения RGBW + HSVL от датчика цвета HiTechnic Color Sensor v2 в активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveRawRGBW": "Получить массив с сырыми значениями RGBW от датчика цвета HiTechnic Color Sensor v2 при включённой подсветке.",
+  "sensors.HiTechnicColorSensor2.getActiveRawRGBWHSVL": "Получить сырые значения RGBW + HSVL от датчика цвета HiTechnic Color Sensor v2 в активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getColorIndex": "Получить 6-битный индекс цвета (0–63) от датчика цвета HiTechnic Color Sensor v2.\nБиты 5–4: красный, биты 3–2: зелёный, биты 1–0: синий.",
+  "sensors.HiTechnicColorSensor2.getMode": "Получить программный режим датчика цвета HiTechnic Color Sensor v2.",
+  "sensors.HiTechnicColorSensor2.getPassiveRawRGBW": "Получить массив с сырыми значениями RGBW от датчика цвета HiTechnic Color Sensor v2 при выключенной подсветке.",
+  "sensors.HiTechnicColorSensor2.setHz": "Установить выбранную частоту электросети для датчика цвета HiTechnic Color Sensor v2. По умолчанию датчик настроен для регионов с частотой сети 60 Гц.",
+  "sensors.HiTechnicColorSensor2.setHz|param|freq": "частота электросети для датчика цвета HiTechnic Color Sensor v2"
+}

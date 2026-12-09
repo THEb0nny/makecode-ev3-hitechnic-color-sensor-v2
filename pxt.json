@@ -18,7 +18,9 @@
         "docs/frequency.md",
         "docs/ht-color-sensor-v2.md",
         "docs/mode.md",
-        "docs/passive-raw-rgbw.md"
+        "docs/passive-raw-rgbw.md",
+        "_locales/ru/ht-color-sensor-v2-strings.json",
+        "_locales/ru/ht-color-sensor-v2-jsdoc-strings.json"
     ],
     "testFiles": [
         "test.ts"

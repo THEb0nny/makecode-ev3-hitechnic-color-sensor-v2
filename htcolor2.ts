@@ -39,8 +39,8 @@ namespace sensors {
     const rawReadLength = 8;
 
     /**
-    * The new and totally redesigned HiTechnic Color Sensor V2 operates by using a single white LED to illuminate the target and analyses the color components of the light reflected by the target's surface and calculates a Color Number that is returned.
-    * NOTE: The Color Sensor V2 must be configured to match the mains electricity frequency for your country details on how to configure the Color Sensor V2 can be found in the configuration tab on this page.
+    * The new and totally redesigned HiTechnic Color Sensor V2 operates by using a single white LED to illuminate the target, analyses the color components of the light reflected by the target's surface, and calculates a Color Number that is returned.
+    * NOTE: The Color Sensor V2 must be configured to match the mains electricity frequency for your country. Details on how to configure the Color Sensor V2 can be found in the configuration tab on this page.
     */
     //% fixedInstances
     export class HiTechnicColorSensor2 extends internal.I2cSensor {
@@ -171,8 +171,7 @@ namespace sensors {
         }
 
         /**
-         * Get software mode to HiTechnic Color Sensor v2.
-         * @param sensor the ht color sensor v2 port
+         * Get software mode of HiTechnic Color Sensor v2.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/mode
         //% block="**ht color sensor** $this|get mode"
@@ -191,9 +190,8 @@ namespace sensors {
         }
 
         /**
-         * Set the sensor to the selected frequency to HiTechnic Color Sensor v2. The Sensor is configured by default for locations with 60Hz electrical supplies.
-         * @param sensor the ht color sensor v2 port
-         * @param freq the ht color sensor v2 frequency
+         * Set the HiTechnic Color Sensor v2 to the selected mains frequency. The sensor is configured by default for locations with 60Hz electrical supplies.
+         * @param freq the HiTechnic Color Sensor v2 frequency
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/frequency
         //% block="**ht color sensor** $this|set $freq|(Hz) frequency"
@@ -215,8 +213,7 @@ namespace sensors {
         }
 
         /**
-         * Get array with color, red, green, blue, white values from HiTechnic Color Sensor v2 at standart active mode.
-         * @param sensor the ht color sensor v2 port
+         * Get array with color, red, green, blue, and white values from HiTechnic Color Sensor v2 in standard active mode.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-all
         //% block="**ht color sensor** $this|all values at active"
@@ -238,8 +235,7 @@ namespace sensors {
         }
 
         /**
-         * Get color code from HiTechnic Color Sensor v2 at standart active mode.
-         * @param sensor the ht color sensor v2 port
+         * Get color code from HiTechnic Color Sensor v2 in standard active mode.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-color
         //% block="**ht color sensor** $this|color at active"
@@ -261,8 +257,7 @@ namespace sensors {
         }
 
         /**
-         * Get array with RGBW values from HiTechnic Color Sensor v2 at standart active mode.
-         * @param sensor the ht color sensor v2 port
+         * Get array with RGBW values from HiTechnic Color Sensor v2 in standard active mode.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw
         //% block="**ht color sensor** $this|RGBW at active"
@@ -286,7 +281,6 @@ namespace sensors {
         /**
          * Get 6-bit color index number (0-63) from HiTechnic Color Sensor v2.
          * Bits 5-4: Red, Bits 3-2: Green, Bits 1-0: Blue.
-         * @param sensor the ht color sensor v2 port
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/color-index
         //% block="**ht color sensor** $this|color index"
@@ -309,8 +303,7 @@ namespace sensors {
         }
 
         /**
-         * Get array with RGB normalize values from HiTechnic Color Sensor v2 at standart active mode.
-         * @param sensor the ht color sensor v2 port
+         * Get array with normalized RGB values from HiTechnic Color Sensor v2 in standard active mode.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb
         //% block="**ht color sensor** $this|norm RGB at active"
@@ -333,7 +326,6 @@ namespace sensors {
 
         /**
          * Get array with HSVL values from HiTechnic Color Sensor v2 when the backlight is on.
-         * @param sensor the ht color sensor v2 port
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-hsvl
         //% block="**ht color sensor** $this|HSVL at active"
@@ -357,7 +349,7 @@ namespace sensors {
         }
 
         /**
-         * Get RGBW + HSVL values from HiTechnic Color Sensor v2 at active mode.
+         * Get RGBW + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw-hsvl
         //% block="**ht color sensor** $this|RGBW + HSVL at active"
@@ -381,7 +373,7 @@ namespace sensors {
         }
 
         /**
-         * Get normalize RGB + HSVL values from HiTechnic Color Sensor v2 at active mode.
+         * Get normalized RGB + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
         //% block="**ht color sensor** $this|norm RGB + HSVL at active"
         //% block.loc.ru="**ht датчик цвета** $this|нормализованный RGB + HSVL с подсветкой"
@@ -404,8 +396,7 @@ namespace sensors {
         }
 
         /**
-         * Get array with RGBW values from HiTechnic Color Sensor v2 when the backlight is off.
-         * @param sensor the ht color sensor v2 port
+         * Get array with raw RGBW values from HiTechnic Color Sensor v2 when the backlight is off.
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/passive-raw-rgbw
         //% block="**ht color sensor** $this|raw RGBW at passive"
@@ -428,7 +419,6 @@ namespace sensors {
 
         /**
          * Get array with raw RGBW values from HiTechnic Color Sensor v2 when the backlight is on.
-         * @param sensor the ht color sensor v2 port
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw
         //% block="**ht color sensor** $this|raw RGBW at active"
@@ -449,10 +439,10 @@ namespace sensors {
         }
 
         /**
-         * Get raw RGBW + HSVL values from HiTechnic Color Sensor v2 at active mode.
+         * Get raw RGBW + HSVL values from HiTechnic Color Sensor v2 in active mode.
          */
         //% block="**ht color sensor** $this|raw RGBW + HSVL at active"
-        //% block.loc.ru="**ht датчик цвета** $this|raw RGBW + HSVL с подсветкой"
+        //% block.loc.ru="**ht датчик цвета** $this|сырые RGBW + HSVL с подсветкой"
         //% blockId=HTCS2GetActiveRawRGBWHSVL
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
