@@ -1,6 +1,6 @@
 {
     "name": "ht-color-sensor-v2",
-    "version": "4.1.3",
+    "version": "4.1.4",
     "description": "HiTechnic Color Sensor v2 support",
     "license": "MIT",
     "dependencies": {
@@ -23,6 +23,7 @@
         "docs/ht-color-sensor-v2.md",
         "docs/mode.md",
         "docs/passive-raw-rgbw.md",
+        "_locales/ru/README.md",
         "_locales/ru/ht-color-sensor-v2-strings.json",
         "_locales/ru/ht-color-sensor-v2-jsdoc-strings.json"
     ],
