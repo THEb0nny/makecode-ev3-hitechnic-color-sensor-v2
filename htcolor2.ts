@@ -175,7 +175,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/mode
         //% block="**ht color sensor** $this|get mode"
-        //% block.loc.ru="**ht датчик цвета** $this|режим"
         //% blockId=HTCS2GetMode
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -195,7 +194,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/frequency
         //% block="**ht color sensor** $this|set $freq|(Hz) frequency"
-        //% block.loc.ru="**ht датчик цвета** $this|установить частоту $freq|(Гц)"
         //% blockId=HTCS2SetHz
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -217,7 +215,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-all
         //% block="**ht color sensor** $this|all values at active"
-        //% block.loc.ru="**ht датчик цвета** $this|все значения с подсветкой"
         //% blockId=HTCS2GetActiveAll
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -239,7 +236,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-color
         //% block="**ht color sensor** $this|color at active"
-        //% block.loc.ru="**ht датчик цвета** $this|цвет с подсветкой"
         //% blockId=HTCS2GetActiveColor
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -261,7 +257,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw
         //% block="**ht color sensor** $this|RGBW at active"
-        //% block.loc.ru="**ht датчик цвета** $this|RGBW с подсветкой"
         //% blockId=HTCS2GetActiveRGBW
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -284,7 +279,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/color-index
         //% block="**ht color sensor** $this|color index"
-        //% block.loc.ru="**ht датчик цвета** $this|индекс цвета (6 бит)"
         //% blockId=HTCS2GetColorIndex
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -307,7 +301,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb
         //% block="**ht color sensor** $this|norm RGB at active"
-        //% block.loc.ru="**ht датчик цвета** $this|нормализованные RGB с подсветкой"
         //% blockId=HTCS2GetActiveNormRGB
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -329,7 +322,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-hsvl
         //% block="**ht color sensor** $this|HSVL at active"
-        //% block.loc.ru="**ht датчик цвета** $this|HSVL с подсветкой"
         //% blockId=HTCS2GetActiveHSVL
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -353,7 +345,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-rgbw-hsvl
         //% block="**ht color sensor** $this|RGBW + HSVL at active"
-        //% block.loc.ru="**ht датчик цвета** $this|RGBW + HSVL с подсветкой"
         //% blockId=HTCS2GetActiveRGBWHSVL
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -377,7 +368,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-norm-rgb-hsvl
         //% block="**ht color sensor** $this|norm RGB + HSVL at active"
-        //% block.loc.ru="**ht датчик цвета** $this|нормализованный RGB + HSVL с подсветкой"
         //% blockId=HTCS2GetActiveNormRGBHSVL
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -401,7 +391,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/passive-raw-rgbw
         //% block="**ht color sensor** $this|raw RGBW at passive"
-        //% block.loc.ru="**ht датчик цвета** $this|сырые RGBW без подсветки"
         //% blockId=HTCS2GetPassiveRawRGBW
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -423,7 +412,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw
         //% block="**ht color sensor** $this|raw RGBW at active"
-        //% block.loc.ru="**ht датчик цвета** $this|сырые RGBW с подсветкой"
         //% blockId=HTCS2GetActiveRawRGBW
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
@@ -444,7 +432,6 @@ namespace sensors {
          */
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/active-raw-rgbw-hsvl
         //% block="**ht color sensor** $this|raw RGBW + HSVL at active"
-        //% block.loc.ru="**ht датчик цвета** $this|сырые RGBW + HSVL с подсветкой"
         //% blockId=HTCS2GetActiveRawRGBWHSVL
         //% parts="htcolorsensor2"
         //% blockNamespace=sensors
