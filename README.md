@@ -1,4 +1,4 @@
-## BrickCode (MakeCode) for Mindstorms EV3 Extension
+# HiTechnic Color Sensor V2 Extension for BrickCode (MakeCode) EV3
 
 Extension for **BrickCode (MakeCode)** adding support for the **HiTechnic Color Sensor V2** (`NXT/EV3` I2C sensor) on LEGO MINDSTORMS EV3.
 
