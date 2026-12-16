@@ -114,11 +114,17 @@ namespace sensors {
         }
 
         _info() {
-            if (this.mode == HTColorSensor2SoftMode.ActiveColor ||
-                this.mode == HTColorSensor2SoftMode.ActiveColorIdxNum) {
-                return [this._query()[0].toString()];
+            const q = this._query();
+            if (this.mode == HTColorSensor2SoftMode.ActiveAll) {
+                return [q[0].toString(), q[1] + "," + q[2], q[3] + "," + q[4]];
+            } else if (this.mode == HTColorSensor2SoftMode.ActiveRgbw ||
+                this.mode == HTColorSensor2SoftMode.PassiveRawRgbw ||
+                this.mode == HTColorSensor2SoftMode.ActiveRawRgbw) {
+                return [q[0] + "," + q[1], q[2] + "," + q[3]];
+            } else if (this.mode == HTColorSensor2SoftMode.ActiveNormRgb) {
+                return [q[0] + "," + q[1], q[2].toString()];
             }
-            return this._query().map(number => number.toString());
+            return [q[0].toString()];
         }
 
         // Приватный метод для вычисления HSVL из RGB значений датчика
