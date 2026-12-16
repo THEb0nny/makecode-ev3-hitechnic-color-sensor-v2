@@ -167,7 +167,7 @@ namespace sensors {
                     }
                 }
             }
-            return [Math.round(hue), Math.round(sat), Math.round(val), Math.round(light)];
+            return [hue >= 0 ? Math.round(hue) % 360 : -1, Math.round(sat), Math.round(val), Math.round(light)];
         }
 
         /**
