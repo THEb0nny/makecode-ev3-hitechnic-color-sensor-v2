@@ -48,7 +48,7 @@ namespace sensors {
     //% fixedInstances
     export class HiTechnicColorSensor2 extends internal.I2cSensor {
 
-        _readBytes: number = 9; // How many bytes to read
+        _readBytes: number = activeReadLength; // How many bytes to read
 
         constructor(port: number) {
             super(port);
@@ -58,28 +58,27 @@ namespace sensors {
         _deviceType() {
             return DAL.DEVICE_TYPE_NXT_IIC;
         }
+
+        private _toHardwareMode(m: HTColorSensor2SoftMode): HTColorSensor2Mode {
+            if (m == HTColorSensor2SoftMode.PassiveRawRgbw) {
+                return HTColorSensor2Mode.PassiveRaw;
+            } else if (m == HTColorSensor2SoftMode.ActiveRawRgbw) {
+                return HTColorSensor2Mode.ActiveRaw;
+            }
+            return HTColorSensor2Mode.Active;
+        }
         
         setMode(m: HTColorSensor2SoftMode) {
             // Override I2cSensor mode switching because this sensor uses I2C commands instead of EV3 UART/I2C modes
             let v = m | 0;
             this.mode = v;
             if (!this.isActive()) return;
-            if (this.realMode != this.mode) {
-                this.realMode = v;
-                if (m == HTColorSensor2SoftMode.ActiveAll ||
-                    m == HTColorSensor2SoftMode.ActiveColor ||
-                    m == HTColorSensor2SoftMode.ActiveRgbw ||
-                    m == HTColorSensor2SoftMode.ActiveColorIdxNum ||
-                    m == HTColorSensor2SoftMode.ActiveNormRgb) {
-                    this.transaction(1, [sendRegister, HTColorSensor2Mode.Active], 0);
-                    this._readBytes = activeReadLength;
-                } else if (m == HTColorSensor2SoftMode.PassiveRawRgbw) {
-                    this.transaction(1, [sendRegister, HTColorSensor2Mode.PassiveRaw], 0);
-                    this._readBytes = rawReadLength;
-                } else if (m == HTColorSensor2SoftMode.ActiveRawRgbw) {
-                    this.transaction(1, [sendRegister, HTColorSensor2Mode.ActiveRaw], 0);
-                    this._readBytes = rawReadLength;
-                }
+            const prevMode = this.realMode;
+            const hardwareMode = this._toHardwareMode(m);
+            this.realMode = v;
+            this._readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? activeReadLength : rawReadLength;
+            if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
+                this.transaction(1, [sendRegister, hardwareMode], 0);
                 pause(modeSwitchDelay);
             }
         }
