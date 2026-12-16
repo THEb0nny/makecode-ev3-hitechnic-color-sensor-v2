@@ -203,7 +203,9 @@ namespace sensors {
         //% help=github:makecode-ev3-hitechnic-color-sensor-v2/docs/frequency
         setHz(freq: HTColorSensor2FreqMode) {
             // https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/HTColorV2.bpm
+            this.poke();
             this.transaction(1, [sendRegister, freq], 0);
+            this.realMode = -1;
             pause(modeSwitchDelay);
         }
 
