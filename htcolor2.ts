@@ -72,11 +72,11 @@ namespace sensors {
             // Override I2cSensor mode switching because this sensor uses I2C commands instead of EV3 UART/I2C modes
             let v = m | 0;
             this.mode = v;
+            const hardwareMode = this._toHardwareMode(m);
+            this._readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
             if (!this.isActive()) return;
             const prevMode = this.realMode;
-            const hardwareMode = this._toHardwareMode(m);
             this.realMode = v;
-            this._readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
             if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
                 this.transaction(1, [SEND_REGISTER, hardwareMode], 0);
                 pause(MODE_SWITCH_DELAY);
@@ -84,6 +84,9 @@ namespace sensors {
         }
 
         _query() {
+            if (this.realMode != this.mode) {
+                this.setMode(this.mode);
+            }
             this.transaction(1, [READ_REGISTER], this._readBytes);
             const bytes = this.getBytes();
             if (this.mode == HTColorSensor2SoftMode.ActiveAll) {
