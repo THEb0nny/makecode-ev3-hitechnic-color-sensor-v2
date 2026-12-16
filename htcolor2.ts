@@ -52,6 +52,7 @@ namespace sensors {
 
         constructor(port: number) {
             super(port);
+            this.realMode = -1;
             this.setMode(HTColorSensor2SoftMode.ActiveAll);
         }
 
