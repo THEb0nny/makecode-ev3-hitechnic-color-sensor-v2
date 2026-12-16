@@ -1,6 +1,6 @@
 {
   "sensors.HiTechnicColorSensor2": "Новый и полностью переработанный датчик цвета HiTechnic Color Sensor V2 использует один белый светодиод для освещения цели, анализирует цветовые компоненты света, отражённого от поверхности, и вычисляет возвращаемый код цвета.\nПРИМЕЧАНИЕ: Датчик Color Sensor V2 должен быть настроен на частоту электросети вашей страны. Подробности о настройке Color Sensor V2 можно найти на вкладке конфигурации на этой странице.",
-  "sensors.HiTechnicColorSensor2.getActiveAll": "Получить массив со значениями цвета, красного, зелёного, синего и белого от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
+  "sensors.HiTechnicColorSensor2.getActiveAll": "Получить массив со всеми активными значениями (цвет, RGBW, 6-битный индекс цвета и нормализованные RGB) от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
   "sensors.HiTechnicColorSensor2.getActiveColor": "Получить код цвета от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",
   "sensors.HiTechnicColorSensor2.getActiveHSVL": "Получить массив со значениями HSVL от датчика цвета HiTechnic Color Sensor v2 при включённой подсветке.",
   "sensors.HiTechnicColorSensor2.getActiveNormRGB": "Получить массив с нормализованными значениями RGB от датчика цвета HiTechnic Color Sensor v2 в стандартном активном режиме (с подсветкой).",

@@ -219,7 +219,7 @@ namespace sensors {
         }
 
         /**
-         * Get array with color, red, green, blue, and white values from HiTechnic Color Sensor v2 in standard active mode.
+         * Get array with all active values (color, RGBW, 6-bit color index, and normalized RGB) from HiTechnic Color Sensor v2 in standard active mode.
          */
         //% blockId=HTCS2GetActiveAll
         //% block="**ht color sensor** $this|all values at active"
