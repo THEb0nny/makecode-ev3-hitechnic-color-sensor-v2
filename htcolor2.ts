@@ -38,6 +38,9 @@ namespace sensors {
     const activeReadLength = 9;
     const rawReadLength = 8;
 
+    const activeRgbMax = 255;
+    const rawRgbMax = 65535;
+
     /**
     * The new and totally redesigned HiTechnic Color Sensor V2 operates by using a single white LED to illuminate the target, analyses the color components of the light reflected by the target's surface, and calculates a Color Number that is returned.
     * NOTE: The Color Sensor V2 must be configured to match the mains electricity frequency for your country. Details on how to configure the Color Sensor V2 can be found in the configuration tab on this page.
@@ -117,25 +120,22 @@ namespace sensors {
         }
 
         // Приватный метод для вычисления HSVL из RGB значений датчика
-        private _rgbToHsvl(rgb: number[]): number[] {
+        private _rgbToHsvl(rgb: number[], maxVal: number = activeRgbMax): number[] {
             let r = rgb[0], g = rgb[1], b = rgb[2];
 
             // https://clev3r.ru/codesamples/
-            // Color sensor V2 RGB Maxmium is 255
             let hue = 0, sat = 0, val = 0, light = 0;
 
             let rgb_max = Math.max(Math.max(r, g), b);
             let rgb_min = Math.min(Math.min(r, g), b);
 
-            light = (rgb_max + rgb_min) / 5.12;
-            val = rgb_max / 2.56;
+            light = (rgb_max + rgb_min) * 50 / maxVal;
+            val = rgb_max * 100 / maxVal;
 
-            if (val == 0) { // It's black, there's no way to tell hue and sat // val == 0 || rgb_max == 0
+            if (rgb_max == 0) { // It's black, there's no way to tell hue and sat
                 hue = -1;
                 sat = -1;
-            }
-
-            if (hue != -1 && sat != -1) {
+            } else {
                 r = r / rgb_max;
                 g = g / rgb_max;
                 b = b / rgb_max;
@@ -145,11 +145,9 @@ namespace sensors {
 
                 sat = (rgb_max - rgb_min) * 100;
 
-                if (sat == 0) {
+                if (sat == 0) { // It's white, there's no way to tell hue
                     hue = -1;
-                }
-
-                if (hue != -1) { // It's white, there's no way to tell hue
+                } else {
                     r = (r - rgb_min) / (rgb_max - rgb_min);
                     g = (g - rgb_min) / (rgb_max - rgb_min);
                     b = (b - rgb_min) / (rgb_max - rgb_min);
@@ -446,7 +444,7 @@ namespace sensors {
             this.setMode(HTColorSensor2SoftMode.ActiveRawRgbw);
             this.poke();
             const rgbw = this._query();
-            const hsvl = this._rgbToHsvl(rgbw);
+            const hsvl = this._rgbToHsvl(rgbw, rawRgbMax);
             return [rgbw, hsvl];
         }
 
