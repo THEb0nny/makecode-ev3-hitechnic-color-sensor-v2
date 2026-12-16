@@ -469,9 +469,9 @@ namespace sensors {
     //% whenUsed block="2" weight=90 fixedInstance jres=icons.port2
     export const htColor2: HiTechnicColorSensor2 = new HiTechnicColorSensor2(2);
 
-    //% whenUsed block="3" weight=90 fixedInstance jres=icons.port3
+    //% whenUsed block="3" weight=85 fixedInstance jres=icons.port3
     export const htColor3: HiTechnicColorSensor2 = new HiTechnicColorSensor2(3);
-    
-    //% whenUsed block="4" weight=90 fixedInstance jres=icons.port4
+
+    //% whenUsed block="4" weight=80 fixedInstance jres=icons.port4
     export const htColor4: HiTechnicColorSensor2 = new HiTechnicColorSensor2(4);
 }
