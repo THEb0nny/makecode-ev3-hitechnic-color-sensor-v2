@@ -31,15 +31,15 @@ namespace sensors {
     // https://picaxe.com/circuit-creator/sensors/lego-nxt-rgb-color-sensor-v2/
     // https://github.com/botbench/robotcdriversuite/blob/master/include/hitechnic-colour-v2.h
 
-    const sendRegister = 65; // 0x41
-    const readRegister = 66; // 0x42
-    const modeSwitchDelay = 100;
+    const SEND_REGISTER = 65; // 0x41, command/mode register
+    const READ_REGISTER = 66; // 0x42, first data register
+    const MODE_SWITCH_DELAY = 100; // Delay (ms) after switching sensor mode or frequency
 
-    const activeReadLength = 9;
-    const rawReadLength = 8;
+    const ACTIVE_READ_LENGTH = 9; // Bytes to read in active mode (color, RGBW, index, norm RGB)
+    const RAW_READ_LENGTH = 8; // Bytes to read in raw modes (4 x 16-bit RGBW)
 
-    const activeRgbMax = 255;
-    const rawRgbMax = 65535;
+    const ACTIVE_RGB_MAX = 255; // Max channel value in 8-bit active modes
+    const RAW_RGB_MAX = 65535; // Max channel value in 16-bit raw modes
 
     /**
     * The new and totally redesigned HiTechnic Color Sensor V2 operates by using a single white LED to illuminate the target, analyses the color components of the light reflected by the target's surface, and calculates a Color Number that is returned.
@@ -48,7 +48,7 @@ namespace sensors {
     //% fixedInstances
     export class HiTechnicColorSensor2 extends internal.I2cSensor {
 
-        _readBytes: number = activeReadLength; // How many bytes to read
+        _readBytes: number = ACTIVE_READ_LENGTH; // How many bytes to read
 
         constructor(port: number) {
             super(port);
@@ -76,15 +76,15 @@ namespace sensors {
             const prevMode = this.realMode;
             const hardwareMode = this._toHardwareMode(m);
             this.realMode = v;
-            this._readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? activeReadLength : rawReadLength;
+            this._readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
             if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
-                this.transaction(1, [sendRegister, hardwareMode], 0);
-                pause(modeSwitchDelay);
+                this.transaction(1, [SEND_REGISTER, hardwareMode], 0);
+                pause(MODE_SWITCH_DELAY);
             }
         }
 
         _query() {
-            this.transaction(1, [readRegister], this._readBytes);
+            this.transaction(1, [READ_REGISTER], this._readBytes);
             const bytes = this.getBytes();
             if (this.mode == HTColorSensor2SoftMode.ActiveAll) {
                 // return [bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7], bytes[8]];
@@ -119,7 +119,7 @@ namespace sensors {
         }
 
         // Приватный метод для вычисления HSVL из RGB значений датчика
-        private _rgbToHsvl(rgb: number[], maxVal: number = activeRgbMax): number[] {
+        private _rgbToHsvl(rgb: number[], maxVal: number = ACTIVE_RGB_MAX): number[] {
             let r = rgb[0], g = rgb[1], b = rgb[2];
 
             // https://clev3r.ru/codesamples/
@@ -204,9 +204,9 @@ namespace sensors {
         setHz(freq: HTColorSensor2FreqMode) {
             // https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/HTColorV2.bpm
             this.poke();
-            this.transaction(1, [sendRegister, freq], 0);
+            this.transaction(1, [SEND_REGISTER, freq], 0);
             this.realMode = -1;
-            pause(modeSwitchDelay);
+            pause(MODE_SWITCH_DELAY);
         }
 
         /**
@@ -445,7 +445,7 @@ namespace sensors {
             this.setMode(HTColorSensor2SoftMode.ActiveRawRgbw);
             this.poke();
             const rgbw = this._query();
-            const hsvl = this._rgbToHsvl(rgbw, rawRgbMax);
+            const hsvl = this._rgbToHsvl(rgbw, RAW_RGB_MAX);
             return [rgbw, hsvl];
         }
 
