@@ -60,6 +60,7 @@ namespace sensors {
             return DAL.DEVICE_TYPE_NXT_IIC;
         }
 
+        // Map software mode to the corresponding hardware I2C mode
         private _toHardwareMode(m: HTColorSensor2SoftMode): HTColorSensor2Mode {
             if (m == HTColorSensor2SoftMode.PassiveRawRgbw) {
                 return HTColorSensor2Mode.PassiveRaw;
@@ -128,7 +129,7 @@ namespace sensors {
             return [q[0].toString()];
         }
 
-        // Приватный метод для вычисления HSVL из RGB значений датчика
+        // Compute HSVL values from sensor RGB components
         private _rgbToHsvl(rgb: number[], maxVal: number = ACTIVE_RGB_MAX): number[] {
             let r = rgb[0], g = rgb[1], b = rgb[2];
 
