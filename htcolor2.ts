@@ -34,6 +34,7 @@ namespace sensors {
     const SEND_REGISTER = 65; // 0x41, command/mode register
     const READ_REGISTER = 66; // 0x42, first data register
     const MODE_SWITCH_DELAY = 100; // Delay (ms) after switching sensor mode or frequency
+    const READ_SETTLE_DELAY = 30; // Delay (ms) for the first I2C read after starting polling
 
     const ACTIVE_READ_LENGTH = 9; // Bytes to read in active mode (color, RGBW, index, norm RGB)
     const RAW_READ_LENGTH = 8; // Bytes to read in raw modes (4 x 16-bit RGBW)
@@ -48,7 +49,7 @@ namespace sensors {
     //% fixedInstances
     export class HiTechnicColorSensor2 extends internal.I2cSensor {
 
-        _readBytes: number = ACTIVE_READ_LENGTH; // How many bytes to read
+        private _switchingMode: boolean = false;
 
         constructor(port: number) {
             super(port);
@@ -79,22 +80,39 @@ namespace sensors {
             // Override I2cSensor mode switching because this sensor uses I2C commands instead of EV3 UART/I2C modes
             let v = m | 0;
             this.mode = v;
-            const hardwareMode = this._toHardwareMode(m);
-            this._readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
             if (!this.isActive()) return;
+            while (this._switchingMode) {
+                pause(10);
+            }
+            const hardwareMode = this._toHardwareMode(m);
             const prevMode = this.realMode;
-            this.realMode = v;
             if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
+                const readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
+                this._switchingMode = true;
                 this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
                 pause(MODE_SWITCH_DELAY);
+                this.transaction(1, [READ_REGISTER], readBytes, 0);
+                pause(READ_SETTLE_DELAY);
+                this.realMode = v;
+                this._switchingMode = false;
+            } else {
+                this.realMode = v;
             }
         }
 
         _query() {
+            while (this._switchingMode) {
+                pause(10);
+            }
+            if (!this.isActive()) {
+                if (this.mode == HTColorSensor2SoftMode.ActiveAll) return [0, 0, 0, 0, 0, 0, 0, 0, 0];
+                if (this.mode == HTColorSensor2SoftMode.ActiveNormRgb) return [0, 0, 0];
+                if (this.mode == HTColorSensor2SoftMode.ActiveColor || this.mode == HTColorSensor2SoftMode.ActiveColorIdxNum) return [0];
+                return [0, 0, 0, 0];
+            }
             if (this.realMode != this.mode) {
                 this.setMode(this.mode);
             }
-            this.transaction(1, [READ_REGISTER], this._readBytes);
             const bytes = this.getBytes();
             if (this.mode == HTColorSensor2SoftMode.ActiveAll) {
                 // return [bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7], bytes[8]];
@@ -121,17 +139,7 @@ namespace sensors {
         }
 
         _info() {
-            const q = this._query();
-            if (this.mode == HTColorSensor2SoftMode.ActiveAll) {
-                return [q[0].toString(), q[1] + "," + q[2], q[3] + "," + q[4]];
-            } else if (this.mode == HTColorSensor2SoftMode.ActiveRgbw ||
-                this.mode == HTColorSensor2SoftMode.PassiveRawRgbw ||
-                this.mode == HTColorSensor2SoftMode.ActiveRawRgbw) {
-                return [q[0] + "," + q[1], q[2] + "," + q[3]];
-            } else if (this.mode == HTColorSensor2SoftMode.ActiveNormRgb) {
-                return [q[0] + "," + q[1], q[2].toString()];
-            }
-            return [q[0].toString()];
+            return this._query().slice(0, 4).map(v => v.toString());
         }
 
         // Compute HSVL values from sensor RGB components
@@ -220,9 +228,15 @@ namespace sensors {
         setHz(freq: HTColorSensor2FreqMode) {
             // https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/HTColorV2.bpm
             this.poke();
-            this.transaction(1, [SEND_REGISTER, freq], 0, 1);
+            if (!this.isActive()) return;
+            while (this._switchingMode) {
+                pause(10);
+            }
+            this._switchingMode = true;
             this.realMode = -1;
+            this.transaction(1, [SEND_REGISTER, freq], 0, 1);
             pause(MODE_SWITCH_DELAY);
+            this._switchingMode = false;
         }
 
         /**
