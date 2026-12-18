@@ -33,11 +33,11 @@ namespace sensors {
 
     const SEND_REGISTER = 65; // 0x41, command/mode register
     const READ_REGISTER = 66; // 0x42, first data register
-    const MODE_SWITCH_DELAY = 100; // Delay (ms) after writing sensor mode
+    const MODE_SWITCH_DELAY = 100; // Delay (ms) after switching sensor mode
     const FREQ_SWITCH_DELAY = 250; // Delay (ms) after writing 50/60Hz setting to sensor EEPROM
-    const READ_SETTLE_DELAY = 30; // Delay (ms) for an I2C read transaction to complete
+    const READ_SETTLE_DELAY = 30; // Delay (ms) for the first I2C read after starting polling
     const POLL_INTERVAL = 30; // Kernel continuous I2C polling interval (ms)
-    const RETRY_DELAY = 15; // Delay (ms) between retries to clear an active I2C bus window
+    const I2C_SETUP_TIMEOUT = 300; // Timeout (ms) waiting for kernel d_iic to accept and finish a write
 
     const ACTIVE_READ_LENGTH = 9; // Bytes to read in active mode (color, RGBW, index, norm RGB)
     const RAW_READ_LENGTH = 8; // Bytes to read in raw modes (4 x 16-bit RGBW)
@@ -79,12 +79,29 @@ namespace sensors {
             return HTColorSensor2Mode.Active;
         }
 
-        // Send hardware mode to 0x41 twice across a bus-idle window so d_iic BUSY cannot drop it
-        private _writeHardwareMode(hardwareMode: HTColorSensor2Mode) {
-            this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
-            pause(RETRY_DELAY);
-            this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
-            pause(MODE_SWITCH_DELAY);
+        // Run IO.IIC_SETUP single-shot write and poll until d_iic reports OK (0) instead of BUSY (1)
+        private _i2cWrite(writeBuf: number[]): boolean {
+            const i2cData = output.createBuffer(74); // IICDat.Size
+            const start = control.millis();
+            while (control.millis() - start < I2C_SETUP_TIMEOUT) {
+                i2cData.setNumber(NumberFormat.Int32LE, 0, 0); // Result
+                i2cData.setNumber(NumberFormat.Int8LE, 4, this._port); // Port
+                i2cData.setNumber(NumberFormat.UInt8LE, 5, 1); // Repeat = 1 (single-shot)
+                i2cData.setNumber(NumberFormat.Int16LE, 6, 0); // Time = 0
+                i2cData.setNumber(NumberFormat.Int8LE, 8, writeBuf.length + 1); // WrLng
+                i2cData.setNumber(NumberFormat.Int8LE, 9, 1); // WrData[0] = 7-bit I2C address (0x01)
+                for (let i = 0; i < writeBuf.length; i++) {
+                    i2cData.setNumber(NumberFormat.Int8LE, 10 + i, writeBuf[i]);
+                }
+                i2cData.setNumber(NumberFormat.Int8LE, 41, 0); // RdLng = 0
+                internal.getI2cMM().ioctl(internal.IO.IIC_SETUP, i2cData);
+                const result = i2cData.getNumber(NumberFormat.Int32LE, 0);
+                if (result == 0) { // OK
+                    return true;
+                }
+                pause(result == 1 ? 5 : 20); // 1 = BUSY, 2 = FAIL (retry after short delay)
+            }
+            return false;
         }
         
         setMode(m: HTColorSensor2SoftMode) {
@@ -100,10 +117,14 @@ namespace sensors {
             if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
                 const readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
                 this._switchingMode = true;
-                this._writeHardwareMode(hardwareMode);
-                this.transaction(1, [READ_REGISTER], readBytes, 0, POLL_INTERVAL);
-                pause(READ_SETTLE_DELAY);
-                this.realMode = v;
+                if (this._i2cWrite([SEND_REGISTER, hardwareMode])) {
+                    pause(MODE_SWITCH_DELAY);
+                    this.transaction(1, [READ_REGISTER], readBytes, 0, POLL_INTERVAL);
+                    pause(READ_SETTLE_DELAY);
+                    this.realMode = v;
+                } else {
+                    this.realMode = -1;
+                }
                 this._switchingMode = false;
             } else {
                 this.realMode = v;
@@ -149,7 +170,7 @@ namespace sensors {
         }
 
         _info() {
-            return this._query().slice(0, 4).map(v => v.toString());
+            return this._query().slice(0, 3).map(v => v.toString());
         }
 
         // Compute HSVL values from sensor RGB components
@@ -244,12 +265,7 @@ namespace sensors {
             }
             this._switchingMode = true;
             this.realMode = -1;
-            // Stop continuous polling across a bus-idle window before writing frequency once to EEPROM
-            this.transaction(1, [SEND_REGISTER], 1, 1);
-            pause(RETRY_DELAY);
-            this.transaction(1, [SEND_REGISTER], 1, 1);
-            pause(READ_SETTLE_DELAY);
-            this.transaction(1, [SEND_REGISTER, freq], 0, 1);
+            this._i2cWrite([SEND_REGISTER, freq]);
             pause(FREQ_SWITCH_DELAY);
             this._switchingMode = false;
         }
