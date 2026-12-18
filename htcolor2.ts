@@ -33,11 +33,11 @@ namespace sensors {
 
     const SEND_REGISTER = 65; // 0x41, command/mode register
     const READ_REGISTER = 66; // 0x42, first data register
-    const MODE_SWITCH_DELAY = 60; // Delay (ms) after writing sensor mode
+    const MODE_SWITCH_DELAY = 100; // Delay (ms) after writing sensor mode
     const FREQ_SWITCH_DELAY = 250; // Delay (ms) after writing 50/60Hz setting to sensor EEPROM
     const READ_SETTLE_DELAY = 30; // Delay (ms) for an I2C read transaction to complete
-    const POLL_INTERVAL = 20; // Kernel continuous I2C polling interval (ms)
-    const MODE_SWITCH_RETRIES = 5; // Max retries when switching hardware mode
+    const POLL_INTERVAL = 30; // Kernel continuous I2C polling interval (ms)
+    const RETRY_DELAY = 15; // Delay (ms) between retries to clear an active I2C bus window
 
     const ACTIVE_READ_LENGTH = 9; // Bytes to read in active mode (color, RGBW, index, norm RGB)
     const RAW_READ_LENGTH = 8; // Bytes to read in raw modes (4 x 16-bit RGBW)
@@ -79,18 +79,12 @@ namespace sensors {
             return HTColorSensor2Mode.Active;
         }
 
-        // Write hardware mode to 0x41 and verify by reading 0x41 back
-        private _writeHardwareMode(hardwareMode: HTColorSensor2Mode): boolean {
-            for (let attempt = 0; attempt < MODE_SWITCH_RETRIES; attempt++) {
-                this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
-                pause(MODE_SWITCH_DELAY);
-                this.transaction(1, [SEND_REGISTER], 1, 1);
-                pause(READ_SETTLE_DELAY);
-                if (this.getBytes()[0] == hardwareMode) {
-                    return true;
-                }
-            }
-            return false;
+        // Send hardware mode to 0x41 twice across a bus-idle window so d_iic BUSY cannot drop it
+        private _writeHardwareMode(hardwareMode: HTColorSensor2Mode) {
+            this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
+            pause(RETRY_DELAY);
+            this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
+            pause(MODE_SWITCH_DELAY);
         }
         
         setMode(m: HTColorSensor2SoftMode) {
@@ -106,13 +100,10 @@ namespace sensors {
             if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
                 const readBytes = (hardwareMode == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
                 this._switchingMode = true;
-                if (this._writeHardwareMode(hardwareMode)) {
-                    this.transaction(1, [READ_REGISTER], readBytes, 0, POLL_INTERVAL);
-                    pause(READ_SETTLE_DELAY);
-                    this.realMode = v;
-                } else {
-                    this.realMode = -1;
-                }
+                this._writeHardwareMode(hardwareMode);
+                this.transaction(1, [READ_REGISTER], readBytes, 0, POLL_INTERVAL);
+                pause(READ_SETTLE_DELAY);
+                this.realMode = v;
                 this._switchingMode = false;
             } else {
                 this.realMode = v;
@@ -253,7 +244,9 @@ namespace sensors {
             }
             this._switchingMode = true;
             this.realMode = -1;
-            // Stop continuous polling before writing frequency to EEPROM
+            // Stop continuous polling across a bus-idle window before writing frequency once to EEPROM
+            this.transaction(1, [SEND_REGISTER], 1, 1);
+            pause(RETRY_DELAY);
             this.transaction(1, [SEND_REGISTER], 1, 1);
             pause(READ_SETTLE_DELAY);
             this.transaction(1, [SEND_REGISTER, freq], 0, 1);
