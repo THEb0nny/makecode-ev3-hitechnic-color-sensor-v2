@@ -43,7 +43,7 @@ namespace sensors {
     const RAW_READ_LENGTH = 8; // Bytes to read in raw modes (4 x 16-bit RGBW)
 
     const ACTIVE_RGB_MAX = 255; // Max channel value in 8-bit active modes
-    const RAW_RGB_MAX = 65535; // Max channel value in 16-bit raw modes
+    const RAW_RGB_MAX = 1023; // Nominal 10-bit RGB channel max in raw modes (V/L clamped to 100%)
 
     /**
     * The new and totally redesigned HiTechnic Color Sensor V2 operates by using a single white LED to illuminate the target, analyses the color components of the light reflected by the target's surface, and calculates a Color Number that is returned.
@@ -168,8 +168,8 @@ namespace sensors {
             let rgb_max = Math.max(Math.max(r, g), b);
             let rgb_min = Math.min(Math.min(r, g), b);
 
-            light = (rgb_max + rgb_min) * 50 / maxVal;
-            val = rgb_max * 100 / maxVal;
+            light = Math.min(100, (rgb_max + rgb_min) * 50 / maxVal);
+            val = Math.min(100, rgb_max * 100 / maxVal);
 
             if (rgb_max == 0) { // It's black, there's no way to tell hue and sat
                 hue = -1;
