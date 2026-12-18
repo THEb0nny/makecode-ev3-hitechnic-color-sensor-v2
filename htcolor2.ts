@@ -60,6 +60,11 @@ namespace sensors {
             return DAL.DEVICE_TYPE_NXT_IIC;
         }
 
+        _activated() {
+            this.realMode = -1;
+            this.setMode(this.mode);
+        }
+
         // Map software mode to the corresponding hardware I2C mode
         private _toHardwareMode(m: HTColorSensor2SoftMode): HTColorSensor2Mode {
             if (m == HTColorSensor2SoftMode.PassiveRawRgbw) {
@@ -80,7 +85,7 @@ namespace sensors {
             const prevMode = this.realMode;
             this.realMode = v;
             if (prevMode < 0 || this._toHardwareMode(prevMode) != hardwareMode) {
-                this.transaction(1, [SEND_REGISTER, hardwareMode], 0);
+                this.transaction(1, [SEND_REGISTER, hardwareMode], 0, 1);
                 pause(MODE_SWITCH_DELAY);
             }
         }
@@ -215,7 +220,7 @@ namespace sensors {
         setHz(freq: HTColorSensor2FreqMode) {
             // https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/HTColorV2.bpm
             this.poke();
-            this.transaction(1, [SEND_REGISTER, freq], 0);
+            this.transaction(1, [SEND_REGISTER, freq], 0, 1);
             this.realMode = -1;
             pause(MODE_SWITCH_DELAY);
         }
@@ -460,7 +465,7 @@ namespace sensors {
             return [rgbw, hsvl];
         }
 
-        _IICId() {
+        _i2cId() {
             return 'HiTechncColorPD';
         }
     }
