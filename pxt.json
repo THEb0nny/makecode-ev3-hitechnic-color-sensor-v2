@@ -1,6 +1,6 @@
 {
     "name": "ht-color-sensor-v2",
-    "version": "4.1.10",
+    "version": "4.1.11",
     "description": "HiTechnic Color Sensor v2 support",
     "license": "MIT",
     "dependencies": {
