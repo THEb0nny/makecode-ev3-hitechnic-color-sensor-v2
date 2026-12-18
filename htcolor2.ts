@@ -35,10 +35,9 @@ namespace sensors {
     const READ_REGISTER = 66; // 0x42, first data register
     const MODE_SWITCH_DELAY = 100; // Delay (ms) after switching sensor mode
     const FREQ_SWITCH_DELAY = 250; // Delay (ms) after writing 50/60Hz setting to sensor EEPROM
-    const READ_SETTLE_DELAY = 30; // Delay (ms) for the first I2C read after starting polling
-    const POLL_INTERVAL = 30; // Kernel continuous I2C polling interval (ms)
+    const READ_SETTLE_DELAY = 30; // Delay (ms) for the first I2C read after mode switch
     const WRITE_RETRY_DELAY = 15; // Delay (ms) between IO.IIC_SETUP retries when d_iic is BUSY
-    const WRITE_MAX_ATTEMPTS = 4; // Max attempts across 2 poll periods to guarantee an idle I2C window
+    const WRITE_MAX_ATTEMPTS = 4; // Max attempts to clear an active I2C bus window
 
     const ACTIVE_READ_LENGTH = 9; // Bytes to read in active mode (color, RGBW, index, norm RGB)
     const RAW_READ_LENGTH = 8; // Bytes to read in raw modes (4 x 16-bit RGBW)
@@ -117,7 +116,7 @@ namespace sensors {
                 this._switchingMode = true;
                 this._i2cWrite([SEND_REGISTER, hardwareMode]);
                 pause(MODE_SWITCH_DELAY);
-                this.transaction(1, [READ_REGISTER], readBytes, 0, POLL_INTERVAL);
+                this.transaction(1, [READ_REGISTER], readBytes);
                 pause(READ_SETTLE_DELAY);
                 this.realMode = v;
                 this._switchingMode = false;
@@ -139,6 +138,8 @@ namespace sensors {
             if (this.realMode != this.mode) {
                 this.setMode(this.mode);
             }
+            const readBytes = (this._toHardwareMode(this.mode) == HTColorSensor2Mode.Active) ? ACTIVE_READ_LENGTH : RAW_READ_LENGTH;
+            this.transaction(1, [READ_REGISTER], readBytes);
             const bytes = this.getBytes();
             if (this.mode == HTColorSensor2SoftMode.ActiveAll) {
                 // return [bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7], bytes[8]];
